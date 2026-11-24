@@ -42,4 +42,13 @@ int main(){
 
     MatrixClass matrix2(matrix);
     matrix2.printMatrix();
+
+    matrix.clearMatrix();
+    matrix.printMatrix();
+
+    matrix2.newMatrix();
+    matrix2.randomFill();
+    matrix2.printMatrix();
+    matrix2.removePrime();
+    matrix2.printMatrix();
 }

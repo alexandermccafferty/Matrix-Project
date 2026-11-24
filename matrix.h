@@ -7,6 +7,7 @@ class MatrixClass{
         MatrixClass();
         MatrixClass(const MatrixClass &orig);
         void createMatrix(int rowNum, int colNum);
+        void newMatrix();
         void printValue(int row, int col);
         void multiply(int mult);
         void setData();
@@ -15,4 +16,7 @@ class MatrixClass{
         char charInput(const char* message);
         void randomFill();
         void printMatrix();
+        void clearMatrix();
+        void scanForPrime();
+        void removePrime();
 };

@@ -50,8 +50,17 @@ void MatrixClass::createMatrix(int rowNum, int colNum){
         }
     }
     else{
-        //delete and resize
+    std::cout << "A matrix already exists. Would you like to delete it and create a new one?" << std::endl;
     }
+}
+
+void MatrixClass::newMatrix(){
+    clearMatrix();
+
+    rows = intInput("Please enter row count for new matrix: ", std::numeric_limits<int>::max(), 0);
+    cols = intInput("Please enter column count for new matrix: ", std::numeric_limits<int>::max(), 0);
+
+    createMatrix(rows, cols);
 }
 
 //print a single value
@@ -174,11 +183,52 @@ void MatrixClass::randomFill(){
 
 //print entire matrix
 void MatrixClass::printMatrix(){
-    for(int i = 0; i < rows; i ++){
+    if(grid == nullptr){
+        std::cout << "No matrix exists" << std::endl;
+        return;
+    }
+
+    for(int i = 0; i < rows; i++){
         for(int j = 0; j < cols; j++){
             std::cout << std::left << std::setw(4) << grid[i][j];
         }
         std::cout << std::endl;
     }
     std::cout << std:: endl;
+}
+
+void MatrixClass::clearMatrix(){
+    //clear all cols from each row
+    for(int i = 0; i < rows; i++){
+            delete[] grid[i]; 
+    }
+
+    //clear grid of rows
+    delete[] grid;
+
+    //reset grid related variables to empty
+    grid = nullptr;
+    rows = 0;
+    cols = 0;
+}
+
+//set all prime numbers to 0
+void MatrixClass::removePrime(){
+
+    for(int i = 0; i < rows; i++){
+        for (int j = 0; j < cols; j++){
+
+            int isPrime = 1;
+
+            for(int k = 2; k <= grid[i][j]/2; k++){
+                if(grid[i][j] % k == 0){
+                    isPrime = 0;
+                }
+            }
+
+            if(isPrime){
+                grid[i][j] =  0;
+            }
+        }
+    }
 }
