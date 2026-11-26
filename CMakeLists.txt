@@ -12,4 +12,6 @@ add_executable(MatrixApp
     pointers.cpp
     MatrixClass.cpp
     matrix.h
+    input.h
+    inputs.cpp
 )

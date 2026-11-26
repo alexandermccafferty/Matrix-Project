@@ -3,6 +3,7 @@
 #include<limits>
 #include<random>
 #include<iomanip>
+#include"input.h"
 
 //default constructor
 MatrixClass::MatrixClass(){
@@ -103,67 +104,27 @@ void MatrixClass::setData(){
 }
 
 //manually set data at a certain row and column
-void MatrixClass::manualSet(){
-    int row = 0;
-    int col = 0;
-    int data = 0;
+void MatrixClass:: manualSet(){
+    bool continueInput = true;
 
-    //-1 to adjust user input to index. data remains as inputted.
-    row = intInput("Enter row to insert at: ", rows, 1) - 1;
-    col = intInput("Enter column to insert at: ", cols, 1) - 1;
-    data = intInput("Enter number to insert at target: ", std::numeric_limits<int>::max(), 0);
-    grid[row][col] = data;
-}
+    while(continueInput == true){
+        int row = 0;
+        int col = 0;
+        int data = 0;
 
-//get input, making sure to check for input type and bounds
-int MatrixClass::intInput(const char* message, int limit, bool check){
-    int choice;
-    //for bounds checking
-    int max = limit;
-    std::cout << message;
-    while(true){
-        if(!(std::cin >> choice)){
-            //if the cin fails, it will enter a fail state, leading to this
-            std::cout << "Invalid input, please enter a valid number: ";
-
-            //clear cin fail state, allowing it to be used again
-            std::cin.clear();
+        //-1 to adjust user input to index. data remains as inputted.
+        row = intInput("Enter row to insert at: ", rows, 1) - 1;
+        col = intInput("Enter column to insert at: ", cols, 1) - 1;
+        data = intInput("Enter number to insert at target: ", std::numeric_limits<int>::max(), 0);
+        grid[row][col] = data;
+        char decision = charInput("Enter c to continue inserting, or anything else to quit: ");
+        if(decision == 'c'){
             
-            //ignore dumps input stream, parameters are how many characters to dump, and what to stop at
-            //we read basically as long as we can (numeric_limits max())
-            //the <> after numeric limits provides the type, std::streamsize is the type for stream character counting
-            //hit \n, dump that, and stop
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        }
-        //assume 1 based indexing for user input, check with 0-based, return 1-based and adjust in manualSet, so non-row/col input is preserved
-        //also check if we need to check the bounds (data can be negative)
-        else if((choice - 1 >= max || choice < 1) && check == 1){
-            std::cout << "Number out of bounds, please enter a valid number: ";
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
         else{
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            return choice;
+            continueInput = false;
         }
-    }   
-}
-
-//same as int input but for char, and without bounds checking
-char MatrixClass::charInput(const char* message){
-    char choice;
-    std::cout << message;
-    while(true){
-        if(!(std::cin >> choice)){
-            std::cout << "Invalid input, please enter one of the given options: ";
-
-            std::cin.clear();
-
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        }
-        else{
-        return choice;
-        }
-    }   
+    }
 }
 
 //fill entire matrix with random values
@@ -198,18 +159,23 @@ void MatrixClass::printMatrix(){
 }
 
 void MatrixClass::clearMatrix(){
-    //clear all cols from each row
-    for(int i = 0; i < rows; i++){
-            delete[] grid[i]; 
+    if(grid != nullptr){
+        //clear all cols from each row
+        for(int i = 0; i < rows; i++){
+                delete[] grid[i]; 
+        }
+
+        //clear grid of rows
+        delete[] grid;
+
+        //reset grid related variables to empty
+        grid = nullptr;
+        rows = 0;
+        cols = 0;
     }
-
-    //clear grid of rows
-    delete[] grid;
-
-    //reset grid related variables to empty
-    grid = nullptr;
-    rows = 0;
-    cols = 0;
+    else{
+        std::cout << "Matrix already empty" << std::endl;
+    }
 }
 
 //set all prime numbers to 0

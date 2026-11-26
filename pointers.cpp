@@ -1,5 +1,7 @@
 #include <iostream>
 #include "matrix.h"
+#include "input.h"
+#include<limits>
 
 //references!
 void changeNum(int& num){
@@ -10,45 +12,141 @@ void changeWPointer(int* num){
     (*num)++;
 }
 
+void print(const char* message){
+    std::cout << message << std::endl;
+}
+
+//pass a pointer to the array pointer, since we aim to modify the pointer
+//also a pointer to size so we can update that as well
+MatrixClass* addMatrix(int* size, MatrixClass** arrPtr){
+    //create temporary matrix pointer of current size + 1 to make room for new matrix
+    MatrixClass* tempArr = new MatrixClass[(*size) + 1];
+
+    //if size is 0, create the first one
+    if(size == 0){
+        tempArr[0] = MatrixClass();
+        tempArr[0].newMatrix();
+        (*size)++;
+        std::cout << "New matrix created: Matrix " << *size;
+        return tempArr;
+    }
+    //else, copy all matrices from the original to the temp
+    else{
+        for(int i = 0; i < *size; i++){
+            tempArr[i] = MatrixClass((*arrPtr)[i]);
+        }
+
+        //create the new matrix on the last index
+        tempArr[*size] = MatrixClass();
+        tempArr[*size].newMatrix();
+
+        //delete the array being stored at arrPtr's pointer
+        delete[] *arrPtr;
+
+        //set arrPtr pointer value to the tempArr pointer
+        *arrPtr = tempArr;
+
+        //update size
+        (*size)++;
+
+        std::cout << "New matrix created: Matrix " << *size;
+        //return the new pointer back to the matrixHolder
+        return *arrPtr;
+    }
+}
 
 int main(){
-    std::cout << "CMake Working" << std::endl;
-    int var = 10;
-    void* pointer = &var;
-    std::cout << pointer << std::endl;
-    int* referenceable = &var;
-    std::cout << *referenceable << std::endl;
+    //holds all active matrices
+    MatrixClass* matrixHolder = new MatrixClass[0];
+    int holderSize = 0;
 
-    //the seperate reference variable is redundant in this case
-    int& ref = var;
-    changeNum(ref);
-    std::cout << var << std::endl;
-    //the function can do the pass by reference on its own, like so
-    changeNum(var);
-    std::cout << var << std::endl;
+    bool running = true;
+    char decision = charInput("Matrix manipulation program: enter n to create a new matrix, or e to exit: ");
 
-    //passing pointer to edit var:
-    int* varPtr = &var;
-    changeWPointer(varPtr);
-    std::cout << var << std::endl;
+    //decide whether or not we have an acceptable initial input
+    bool start = false;
+    while(start == false){
+    if(decision == 'n'){
+        addMatrix(0, nullptr);
+        start = true;
+    }
+    else if(decision == 'e'){
+        running = false;
+        start = true;
+    }
+    else{
+        print("Invalid Input, please enter either n to create a starting matrix or e to exit: ");
+    }
+    }
 
-    MatrixClass matrix;
-    matrix.createMatrix(5, 5);
-    matrix.printValue(3, 2);
+    //main loop
+    while(running){
+        char decision = charInput("Enter any of these commands to continue:\nn: create new matrix\nc: copy a matrix\nd: delete a matrix\no: overwrite an existing matrix\nf: fill a matrix\ns: scan for and remove all prime numbers from a matrix\nm: multiply all numbers in a matrix\np:print from a matrix\nCommand: ");
+        switch (decision)
+        {
+        case 'n':
+            matrixHolder = addMatrix(&holderSize, &matrixHolder);
+            break;
+        
+        case 'c':
+            int matrix = intInput("Enter matrix to be copied: ", holderSize, 1);
+            //create temporary matrix pointer of current size + 1 to make room for new matrix
+            MatrixClass* tempArr = new MatrixClass[holderSize + 1];
 
-    matrix.setData();
-    matrix.multiply(3);
-    matrix.printMatrix();
+            //copy all current matrixes
+            for(int i = 0; i < holderSize; i++){
+                tempArr[i] = MatrixClass(matrixHolder[i]);
+            }
 
-    MatrixClass matrix2(matrix);
-    matrix2.printMatrix();
+            //copy the target matrix to the last index
+            tempArr[holderSize] = MatrixClass(matrixHolder[matrix - 1]);
 
-    matrix.clearMatrix();
-    matrix.printMatrix();
+            //delete the array being stored at arrPtr's pointer
+            delete[] matrixHolder;
 
-    matrix2.newMatrix();
-    matrix2.randomFill();
-    matrix2.printMatrix();
-    matrix2.removePrime();
-    matrix2.printMatrix();
+            //set arrPtr pointer value to the tempArr pointer
+            matrixHolder = tempArr;
+
+            //update size
+            holderSize++;
+
+            std::cout << "Matrix " << matrix << " copied as Matrix " << holderSize;
+            break;
+
+        case 'd':
+            matrix = intInput("Enter matrix to be deleted: ", holderSize, 1);
+            tempArr = new MatrixClass[holderSize - 1];
+            int copied = 0;
+
+            //copy matrices
+            for(int i = 0; copied < holderSize; i++){
+                //skip delete target
+                if(i == matrix - 1){
+                    continue;
+                }
+                else{
+                    tempArr[i] = MatrixClass(matrixHolder[i]);
+                    copied++;
+                }
+            }
+
+            //update array with delete target uncopied
+            delete[] matrixHolder;
+            matrixHolder = tempArr;
+
+            holderSize--;
+
+            break;
+        
+        case 'o':
+            matrix = intInput("Enter matrix to be overwritten: ", holderSize, 1);
+
+            matrixHolder[matrix - 1].newMatrix();
+
+            break;
+
+        default:
+            break;
+        }
+    }
 }

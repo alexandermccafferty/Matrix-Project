@@ -1,3 +1,4 @@
+#pragma once
 class MatrixClass{
     private:
         int** grid = nullptr;
@@ -12,8 +13,6 @@ class MatrixClass{
         void multiply(int mult);
         void setData();
         void manualSet();
-        int intInput(const char* message, int limit, bool check);
-        char charInput(const char* message);
         void randomFill();
         void printMatrix();
         void clearMatrix();
