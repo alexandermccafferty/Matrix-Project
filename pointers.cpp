@@ -23,10 +23,11 @@ MatrixClass* addMatrix(int* size, MatrixClass** arrPtr){
     MatrixClass* tempArr = new MatrixClass[(*size) + 1];
 
     //if size is 0, create the first one
-    if(size == 0){
+    if((*size) == 0){
         tempArr[0] = MatrixClass();
         tempArr[0].newMatrix();
         (*size)++;
+        *arrPtr = tempArr;
         std::cout << "New matrix created: Matrix " << *size;
         return tempArr;
     }
@@ -57,7 +58,7 @@ MatrixClass* addMatrix(int* size, MatrixClass** arrPtr){
 
 int main(){
     //holds all active matrices
-    MatrixClass* matrixHolder = new MatrixClass[0];
+    MatrixClass* matrixHolder = nullptr;
     int holderSize = 0;
 
     bool running = true;
@@ -67,7 +68,7 @@ int main(){
     bool start = false;
     while(start == false){
     if(decision == 'n'){
-        addMatrix(0, nullptr);
+        addMatrix(&holderSize, &matrixHolder);
         start = true;
     }
     else if(decision == 'e'){
@@ -81,15 +82,17 @@ int main(){
 
     //main loop
     while(running){
-        char decision = charInput("Enter any of these commands to continue:\nn: create new matrix\nc: copy a matrix\nd: delete a matrix\no: overwrite an existing matrix\nf: fill a matrix\ns: scan for and remove all prime numbers from a matrix\nm: multiply all numbers in a matrix\np:print from a matrix\nCommand: ");
+        char decision = charInput("Enter any of these commands to continue:\nn: create new matrix\nc: copy a matrix\nd: delete a matrix\no: overwrite an existing matrix\nf: fill a matrix\ns: scan for and all prime numbers from a matrix and set them to 0\nm: multiply all numbers in a matrix\np:print from a matrix\ne: exit\nCommand: ");
         switch (decision)
         {
         case 'n':
+        {
             matrixHolder = addMatrix(&holderSize, &matrixHolder);
             break;
-        
+        }
         case 'c':
-            int matrix = intInput("Enter matrix to be copied: ", holderSize, 1);
+        {
+            int matrix = intInput("Enter number of matrix to be copied: ", holderSize, 1);
             //create temporary matrix pointer of current size + 1 to make room for new matrix
             MatrixClass* tempArr = new MatrixClass[holderSize + 1];
 
@@ -110,12 +113,13 @@ int main(){
             //update size
             holderSize++;
 
-            std::cout << "Matrix " << matrix << " copied as Matrix " << holderSize;
+            std::cout << "Matrix " << matrix << " copied as Matrix " << holderSize << std::endl;
             break;
-
+        }
         case 'd':
-            matrix = intInput("Enter matrix to be deleted: ", holderSize, 1);
-            tempArr = new MatrixClass[holderSize - 1];
+        {
+            int matrix = intInput("Enter number of matrix to be deleted: ", holderSize, 1);
+            MatrixClass* tempArr = new MatrixClass[holderSize - 1];
             int copied = 0;
 
             //copy matrices
@@ -137,16 +141,63 @@ int main(){
             holderSize--;
 
             break;
-        
+        }
         case 'o':
-            matrix = intInput("Enter matrix to be overwritten: ", holderSize, 1);
+        {
+            int matrix = intInput("Enter number of matrix to be overwritten: ", holderSize, 1);
 
             matrixHolder[matrix - 1].newMatrix();
 
             break;
+        }
+        case 'f':
+        {
+            int matrix = intInput("Enter number of matrix to be filled: ", holderSize, 1);
+            
+            matrixHolder[matrix - 1].setData();
 
-        default:
             break;
+        }
+        case 's':
+        {
+            int matrix = intInput("Enter number of matrix to scan: ", holderSize, 1);
+
+            matrixHolder[matrix - 1].removePrime();
+
+            break;
+        }
+        case 'm':
+        {
+            int matrix = intInput("Enter number of matrix to multiply: ", holderSize, 1);
+
+            //entering limit parameter doesn't technically matter here since it's not getting checked anyway (that's what the 0 is for), but like it just feels more correct to enter max
+            int mult = intInput("Multiply by how much? ", std::numeric_limits<int>::max(), 0);
+            
+            matrixHolder[matrix - 1].multiply(mult);
+
+            break;
+        }
+        case 'p':
+        {
+            int matrix = intInput("Enter number of matrix to print: ", holderSize, 1);
+
+            matrixHolder[matrix - 1].printMatrix();
+
+            break;
+        }
+        case 'e':
+        {
+        running = false;
+
+        break;
+        }
+        default:
+        {
+
+            print("Invalid Input");
+
+            break;
+        }
         }
     }
 }

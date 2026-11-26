@@ -64,7 +64,7 @@ void MatrixClass::newMatrix(){
     createMatrix(rows, cols);
 }
 
-//print a single value
+//print a single value, for testing
 void MatrixClass::printValue(int row, int col){
     //check bounds, then print data or error
     if(row >= 0 && row <= rows && col >= 0 && col <= cols){
@@ -119,7 +119,7 @@ void MatrixClass:: manualSet(){
         grid[row][col] = data;
         char decision = charInput("Enter c to continue inserting, or anything else to quit: ");
         if(decision == 'c'){
-            
+
         }
         else{
             continueInput = false;
@@ -174,7 +174,7 @@ void MatrixClass::clearMatrix(){
         cols = 0;
     }
     else{
-        std::cout << "Matrix already empty" << std::endl;
+        std::cout << "Matrix empty" << std::endl;
     }
 }
 

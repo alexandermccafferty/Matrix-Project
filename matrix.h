@@ -16,6 +16,5 @@ class MatrixClass{
         void randomFill();
         void printMatrix();
         void clearMatrix();
-        void scanForPrime();
         void removePrime();
 };
