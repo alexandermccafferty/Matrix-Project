@@ -28,13 +28,13 @@ MatrixClass* addMatrix(int* size, MatrixClass** arrPtr){
         tempArr[0].newMatrix();
         (*size)++;
         *arrPtr = tempArr;
-        std::cout << "New matrix created: Matrix " << *size;
+        std::cout << "New matrix created: Matrix " << *size << std::endl;
         return tempArr;
     }
     //else, copy all matrices from the original to the temp
     else{
         for(int i = 0; i < *size; i++){
-            tempArr[i] = MatrixClass((*arrPtr)[i]);
+            tempArr[i] = (*arrPtr)[i];
         }
 
         //create the new matrix on the last index
@@ -62,11 +62,11 @@ int main(){
     int holderSize = 0;
 
     bool running = true;
-    char decision = charInput("Matrix manipulation program: enter n to create a new matrix, or e to exit: ");
 
     //decide whether or not we have an acceptable initial input
     bool start = false;
     while(start == false){
+    char decision = charInput("Matrix manipulation program: enter n to create a new matrix, or e to exit: ");
     if(decision == 'n'){
         addMatrix(&holderSize, &matrixHolder);
         start = true;
@@ -92,17 +92,22 @@ int main(){
         }
         case 'c':
         {
+            if(holderSize == 0){
+                print("No matrices available");
+                break;
+            }
+
             int matrix = intInput("Enter number of matrix to be copied: ", holderSize, 1);
             //create temporary matrix pointer of current size + 1 to make room for new matrix
             MatrixClass* tempArr = new MatrixClass[holderSize + 1];
 
             //copy all current matrixes
             for(int i = 0; i < holderSize; i++){
-                tempArr[i] = MatrixClass(matrixHolder[i]);
+                tempArr[i] = matrixHolder[i];
             }
 
             //copy the target matrix to the last index
-            tempArr[holderSize] = MatrixClass(matrixHolder[matrix - 1]);
+            tempArr[holderSize] = matrixHolder[matrix - 1];
 
             //delete the array being stored at arrPtr's pointer
             delete[] matrixHolder;
@@ -118,18 +123,34 @@ int main(){
         }
         case 'd':
         {
+            
+            if(holderSize == 0){
+                print("No matrices available");
+                break;
+            }
+
+            if(holderSize == 1){
+                delete[] matrixHolder;
+                matrixHolder = nullptr;
+                holderSize = 0;
+                break;
+            }
+
             int matrix = intInput("Enter number of matrix to be deleted: ", holderSize, 1);
             MatrixClass* tempArr = new MatrixClass[holderSize - 1];
             int copied = 0;
 
+
+
             //copy matrices
-            for(int i = 0; copied < holderSize; i++){
+            //fix this
+            for(int i = 0; i < holderSize; i++){
                 //skip delete target
                 if(i == matrix - 1){
                     continue;
                 }
                 else{
-                    tempArr[i] = MatrixClass(matrixHolder[i]);
+                    tempArr[copied] = matrixHolder[i];
                     copied++;
                 }
             }
@@ -144,6 +165,11 @@ int main(){
         }
         case 'o':
         {
+            if(holderSize == 0){
+                print("No matrices available");
+                break;
+            }
+
             int matrix = intInput("Enter number of matrix to be overwritten: ", holderSize, 1);
 
             matrixHolder[matrix - 1].newMatrix();
@@ -152,6 +178,11 @@ int main(){
         }
         case 'f':
         {
+            if(holderSize == 0){
+                print("No matrices available");
+                break;
+            }
+
             int matrix = intInput("Enter number of matrix to be filled: ", holderSize, 1);
             
             matrixHolder[matrix - 1].setData();
@@ -160,6 +191,10 @@ int main(){
         }
         case 's':
         {
+            if(holderSize == 0){
+                print("No matrices available");
+                break;
+            }
             int matrix = intInput("Enter number of matrix to scan: ", holderSize, 1);
 
             matrixHolder[matrix - 1].removePrime();
@@ -168,6 +203,11 @@ int main(){
         }
         case 'm':
         {
+            if(holderSize == 0){
+                print("No matrices available");
+                break;
+            }
+
             int matrix = intInput("Enter number of matrix to multiply: ", holderSize, 1);
 
             //entering limit parameter doesn't technically matter here since it's not getting checked anyway (that's what the 0 is for), but like it just feels more correct to enter max
@@ -179,6 +219,11 @@ int main(){
         }
         case 'p':
         {
+            if(holderSize == 0){
+                print("No matrices available");
+                break;
+            }
+
             int matrix = intInput("Enter number of matrix to print: ", holderSize, 1);
 
             matrixHolder[matrix - 1].printMatrix();
@@ -200,4 +245,5 @@ int main(){
         }
         }
     }
+    delete[] matrixHolder;
 }

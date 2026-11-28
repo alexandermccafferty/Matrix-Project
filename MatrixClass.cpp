@@ -12,7 +12,12 @@ MatrixClass::MatrixClass(){
     cols = 0;
 }
 
-//overloaded copy constructor
+//destructor, so that memory doesn't leak when using delete[] in main
+MatrixClass::~MatrixClass(){
+    clearMatrix();
+}
+
+//copy constructor
 //paramater: get a reference to an immutable matrix to be copied
 MatrixClass::MatrixClass(const MatrixClass& orig){
     //copy row and col amount from original
@@ -37,6 +42,40 @@ MatrixClass::MatrixClass(const MatrixClass& orig){
     } 
 }
 
+//copy assignment operator
+//when = is used on a MatrixClass object, this is called to deep copy rather than shallow copy
+MatrixClass& MatrixClass::operator=(const MatrixClass& orig){
+    //"this" is a pointer referring to the object that is calling the function
+    if(this == &orig){
+        //returning *this is dereferencing the pointer pointing to itself, basically the object returns itself
+        return *this;
+    }
+
+    //empty current matrix to prepare for copying
+    clearMatrix();
+    //the rest is basically the same as the copy constructor but it returns itself
+
+    rows = orig.rows;
+    cols = orig.cols;
+
+    //check if null
+    if(orig.grid == nullptr){
+        grid = nullptr;
+        return *this;
+    }
+
+    //set up a new grid
+    grid = new int*[rows];
+    for(int i = 0; i < rows; i++){
+        grid[i] = new int[cols]();
+        for(int j = 0; j < cols; j++){
+            grid[i][j] = orig.grid[i][j];
+        }
+    } 
+    //return self back to the =
+    return *this;
+}
+
 //creates the actual matrix structure
 void MatrixClass::createMatrix(int rowNum, int colNum){    
     if(grid == nullptr){
@@ -57,17 +96,25 @@ void MatrixClass::createMatrix(int rowNum, int colNum){
 
 void MatrixClass::newMatrix(){
     clearMatrix();
-
-    rows = intInput("Please enter row count for new matrix: ", std::numeric_limits<int>::max(), 0);
-    cols = intInput("Please enter column count for new matrix: ", std::numeric_limits<int>::max(), 0);
-
-    createMatrix(rows, cols);
+    
+    do{
+        rows = intInput("Please enter row count for new matrix: ", std::numeric_limits<int>::max(), 0);
+        cols = intInput("Please enter column count for new matrix: ", std::numeric_limits<int>::max(), 0);
+    
+    
+        if(rows > 0 && cols > 0){
+            createMatrix(rows, cols);
+        }
+        else{
+            std::cout << "Invalid row or col count, please enter a positive integer" << std::endl;
+        }
+    } while(rows <= 0 || cols <= 0);
 }
 
 //print a single value, for testing
 void MatrixClass::printValue(int row, int col){
     //check bounds, then print data or error
-    if(row >= 0 && row <= rows && col >= 0 && col <= cols){
+    if(row >= 0 && row < rows && col >= 0 && col < cols){
     std::cout << grid[row][col] << std::endl;
     }
     else{
@@ -173,9 +220,6 @@ void MatrixClass::clearMatrix(){
         rows = 0;
         cols = 0;
     }
-    else{
-        std::cout << "Matrix empty" << std::endl;
-    }
 }
 
 //set all prime numbers to 0
@@ -183,9 +227,12 @@ void MatrixClass::removePrime(){
 
     for(int i = 0; i < rows; i++){
         for (int j = 0; j < cols; j++){
-
+            //cover 1 and 0
             int isPrime = 1;
-
+            if(grid[i][j] <= 1){
+                isPrime = 0;
+            }
+            
             for(int k = 2; k <= grid[i][j]/2; k++){
                 if(grid[i][j] % k == 0){
                     isPrime = 0;

@@ -7,6 +7,8 @@ class MatrixClass{
     public:
         MatrixClass();
         MatrixClass(const MatrixClass &orig);
+        ~MatrixClass();
+        MatrixClass& operator=(const MatrixClass& orig);
         void createMatrix(int rowNum, int colNum);
         void newMatrix();
         void printValue(int row, int col);

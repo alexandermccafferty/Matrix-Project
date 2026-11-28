@@ -47,7 +47,8 @@ char charInput(const char* message){
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
         else{
-        return choice;
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return choice;
         }
     }   
 }
