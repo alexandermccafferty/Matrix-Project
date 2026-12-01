@@ -6,6 +6,7 @@ This program was designed with this in mind, aiming to help me learn memory mana
 **Program functionality:**
 Create a basic running main loop, in which the user can create and modify matrices (2-d arrays) within the terminal.
 Matrices are held within the matrixHolder array, so multiple can be created and modified by the user.
+Tracker for all allocations ensuring 0 hanging memory on exit.
 
 **Specifics and goals:**
 Allocate memory cleanly and optimally using only raw pointer and reference management, with no leakage. Deallocate when matrices are deleted, and a final wipe of the matrix holder upon program completion, leaving no memory unaccounted for.
@@ -20,6 +21,7 @@ Implement a class and manage various instances of it at once.
 - Proper use of header files without causing linker errors
 - GitHub usage
 - CMake usage
+- Static variable and function usage
 
 **Next steps:**
 This first project got me used to C++ and low level memory management, and other important concepts for the future of this roadmap.
