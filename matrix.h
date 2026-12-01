@@ -4,6 +4,7 @@ class MatrixClass{
         int** grid = nullptr;
         int rows;
         int cols;
+        static int allocations;
     public:
         MatrixClass();
         MatrixClass(const MatrixClass &orig);
@@ -19,4 +20,7 @@ class MatrixClass{
         void printMatrix();
         void clearMatrix();
         void removePrime();
+        static void incAlloc(int* alloc, int reps);
+        static void decAlloc(int* alloc, int reps);
+        static int getAllocs();
 };

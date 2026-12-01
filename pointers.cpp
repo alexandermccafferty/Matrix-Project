@@ -246,4 +246,5 @@ int main(){
         }
     }
     delete[] matrixHolder;
+    std::cout << MatrixClass::getAllocs() << " allocations remaining";
 }

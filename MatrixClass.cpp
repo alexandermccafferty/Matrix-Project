@@ -5,6 +5,8 @@
 #include<iomanip>
 #include"input.h"
 
+int MatrixClass::allocations = 0;
+
 //default constructor
 MatrixClass::MatrixClass(){
     grid = nullptr;
@@ -32,9 +34,11 @@ MatrixClass::MatrixClass(const MatrixClass& orig){
 
     //set up a new grid
     grid = new int*[rows];
+    incAlloc(&allocations, rows);
     //fill each row with a new column, like before
     for(int i = 0; i < rows; i++){
         grid[i] = new int[cols]();
+        incAlloc(&allocations, cols);
         //fill each column with the corresponding original data
         for(int j = 0; j < cols; j++){
             grid[i][j] = orig.grid[i][j];
@@ -66,8 +70,10 @@ MatrixClass& MatrixClass::operator=(const MatrixClass& orig){
 
     //set up a new grid
     grid = new int*[rows];
+    incAlloc(&allocations, rows);
     for(int i = 0; i < rows; i++){
         grid[i] = new int[cols]();
+        incAlloc(&allocations, cols);
         for(int j = 0; j < cols; j++){
             grid[i][j] = orig.grid[i][j];
         }
@@ -83,10 +89,12 @@ void MatrixClass::createMatrix(int rowNum, int colNum){
         cols = colNum;
         //grid is given the pointer created by new int*, which returns the pointer to the int pointer array it created of size rows
         grid = new int*[rows];
+        incAlloc(&allocations, rows);
         //assign each row pointer, grid[i], with the pointer of the int array that new int[cols] returns
         //() at the end fills them all with 0
         for(int i = 0; i < rows; i++){
             grid[i] = new int[cols]();
+            incAlloc(&allocations, cols);
         }
     }
     else{
@@ -211,9 +219,11 @@ void MatrixClass::clearMatrix(){
         for(int i = 0; i < rows; i++){
                 delete[] grid[i]; 
         }
+        decAlloc(&allocations, (cols * rows));
 
         //clear grid of rows
         delete[] grid;
+        decAlloc(&allocations, rows);
 
         //reset grid related variables to empty
         grid = nullptr;
@@ -244,4 +254,20 @@ void MatrixClass::removePrime(){
             }
         }
     }
+}
+
+void MatrixClass::incAlloc(int* alloc, int reps){
+    for(int i = 0; i < reps; i++){
+        (*alloc)++;
+    }
+}
+
+void MatrixClass::decAlloc(int* alloc, int reps){
+    for(int i = 0; i < reps; i++){
+        (*alloc)--;
+    }
+}
+
+int MatrixClass::getAllocs(){
+    return allocations;
 }
