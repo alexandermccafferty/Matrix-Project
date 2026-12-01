@@ -5,6 +5,7 @@
 #include<iomanip>
 #include"input.h"
 
+//static variable, so all instances can access the 1 global instance
 int MatrixClass::allocations = 0;
 
 //default constructor
@@ -256,6 +257,8 @@ void MatrixClass::removePrime(){
     }
 }
 
+
+//these need to be static so they can be accessed even as their object is being deleted
 void MatrixClass::incAlloc(int* alloc, int reps){
     for(int i = 0; i < reps; i++){
         (*alloc)++;
@@ -268,6 +271,7 @@ void MatrixClass::decAlloc(int* alloc, int reps){
     }
 }
 
+//static because I don't need a Matrix instance, it's just a getter for the variable, and I need it to be able to be called once I have deleted all instances
 int MatrixClass::getAllocs(){
     return allocations;
 }

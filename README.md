@@ -18,10 +18,11 @@ Implement a class and manage various instances of it at once.
 - C++ specific methods to allocate and release memory
 - Deep copying an array or an instance of a class using raw pointer and reference logic
 - Function and operator overloading, and the rule of 3's for clean memory management when implementing and deep copying objects
+- Static variable and function usage
+- How the stream works, how to clear it, and how to use it to get safe user input
 - Proper use of header files without causing linker errors
 - GitHub usage
 - CMake usage
-- Static variable and function usage
 
 **Next steps:**
 This first project got me used to C++ and low level memory management, and other important concepts for the future of this roadmap.
